@@ -526,6 +526,83 @@
   color: #4e6747;
   margin: 17px 0 0;
 }
+.hero-description kbd {
+  display: inline-block;
+  padding: 0 4px;
+  margin: 0 1px;
+  border: 1px solid #40664c55;
+  border-radius: 2px;
+  background: #fff6e833;
+  font: 11px/1.7 monospace;
+}
+.hero-footnote a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  text-underline-offset: 3px;
+}
+.hero-footnote a:hover {
+  text-decoration: underline;
+}
+.file-workspace {
+  scroll-margin-top: 5px;
+}
+/* Shown only where the three desk panels stack. */
+.back-to-wheel,.mobile-files-link {
+  display: none;
+}
+/* Result panels may grow; the wheel's anchor must not move with their height.
+   This makes entering and leaving normal layout the same reversible threshold. */
+.desktop-playground .wheel-panel {
+  justify-content: flex-start;
+  min-height: 610px;
+}
+.desktop-playground .wheel-tabs {
+  margin: 0 0 18px;
+  flex: none;
+}
+.desktop-playground .wheel-current {
+  margin: 0 0 22px;
+  min-height: 32px;
+  align-content: center;
+  flex: none;
+}
+.desktop-playground .wheel-caption {
+  margin-top: 20px!important;
+  text-align: center;
+  flex: none;
+}
+.desktop-playground .no-actions {
+  margin: 16px auto 0!important;
+  flex: none;
+}
+.wheel-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 10px;
+  margin-top: 15px;
+  flex: none;
+}
+.wheel-pagination button {
+  height: 44px;
+  width: 44px;
+  border: 1px solid #b7c5a7;
+  background: #fff9ec;
+  border-radius: 3px;
+  font-size: 15px;
+}
+.wheel-pagination button:disabled {
+  opacity: .35;
+}
+/* Scrubbed geometry and docking own the cinematic state. A wall-clock fill
+   transition must not lag behind a reverse scroll at the same progress. */
+.continuous-fruit .wheel-segment>path,
+.continuous-fruit[data-interactive=false] .wheel-segment>path {
+  transition: none;
+}
 @media(max-width:1120px) and (min-width:761px) {
   .desktop-playground {
     grid-template-columns: minmax(210px,.95fr) minmax(255px,1.25fr) minmax(225px,1fr);
@@ -540,10 +617,10 @@
     padding-inline: 4px;
   }
   .desktop-file.file-row strong {
-    font-size: 9px;
+    font-size: 10px;
   }
   .desktop-file.file-row small {
-    font-size: 7px;
+    font-size: 9px;
   }
   .wheel-tabs button {
     padding: 7px;
@@ -552,16 +629,85 @@
     font-size: 10px;
   }
 }
+/* Tablets keep the three-panel desk, but they are touched, not clicked:
+   the same readable floors and target sizes apply from here down. */
+@media(max-width:1024px) {
+  .hero-footnote a,.browser-boundary a,.tools-showcase-heading>a,
+  .import-files,.desktop-bottom button,.guide-title button,
+  .unavailable-action a,.mobile-files-link {
+    min-height: 44px;
+  }
+  .desktop-file.file-row .remove-desktop-file {
+    opacity: 1;
+    min-width: 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .desktop-file-art b {
+    font-size: 9px;
+  }
+  .wheel-current small,.guide-title,.gesture-steps small,
+  .desktop-playground .gesture-keys small,
+  .desktop-playground .selected-action>small {
+    font-size: 10px;
+  }
+  .gesture-steps li>span {
+    height: 21px;
+    width: 21px;
+    font-size: 10px;
+  }
+  .demo-file {
+    font-size: 10px;
+  }
+  .demo-key small,.demo-caption {
+    font-size: 9px;
+  }
+}
+/* The desk stacks: the wheel leads, the files follow, and the two are linked
+   by in-page shortcuts so neither one is ever far from the other. */
 @media(max-width:760px) {
   .desktop-playground {
     grid-template-columns: 1fr;
   }
-  .desktop-files {
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 7px;
+  .desktop-playground .wheel-panel {
+    order: 0;
+    min-height: 495px;
+    padding: 25px 20px;
+    border-bottom: 1px solid #d9deca;
+    scroll-margin-top: 90px;
+  }
+  .desktop-playground .wheel-anchor {
+    top: 14px;
   }
   .desktop-playground .files-panel {
+    order: 1;
     padding: 22px 16px;
+    border-top: 0;
+  }
+  .desktop-playground .action-panel {
+    order: 2;
+    padding: 24px;
+  }
+  .desktop-playground .workspace-status {
+    order: 3;
+  }
+  #desktop-files {
+    scroll-margin-top: 95px;
+  }
+  .mobile-files-link {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0;
+    text-decoration: underline;
+  }
+  .back-to-wheel {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 11px;
+    text-underline-offset: 3px;
+    text-decoration: underline;
   }
   .desktop-toolbar {
     flex-direction: row;
@@ -570,30 +716,48 @@
     gap: 8px;
   }
   .desktop-toolbar>span {
-    font-size: 9px;
+    font-size: 10px;
     max-width: 135px;
     line-height: 1.6;
+  }
+  .desktop-files {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px;
   }
   .desktop-file.file-row strong {
     font-size: 10px;
   }
   .desktop-file.file-row small {
-    font-size: 7px;
+    font-size: 9px;
   }
   .desktop-file.file-row .remove-desktop-file {
-    opacity: 1;
-    min-width: 30px;
-    width: 30px;
-    height: 30px;
+    min-width: 36px;
+    width: 36px;
+    height: 36px;
   }
-  .desktop-playground .wheel-panel {
-    padding: 25px 20px;
+  .desktop-output {
+    font-size: 10px;
+    min-height: 40px;
   }
-  .wheel-current {
-    margin-bottom: 18px;
+  .desktop-playground .desktop-bottom {
+    gap: 12px;
   }
-  .desktop-playground .action-panel {
-    padding: 24px;
+  .desktop-bottom button {
+    font-size: 11px;
+  }
+  .desktop-playground .wheel-caption {
+    font-size: 10px;
+  }
+  .desktop-playground .no-actions {
+    font-size: 11px;
+  }
+  .no-actions button {
+    margin-top: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+  .guide-title button {
+    font-size: 11px;
   }
   .gesture-guide {
     max-width: none;
@@ -611,19 +775,18 @@
   .gesture-steps small {
     font-size: 10px;
   }
+  .desktop-playground .gesture-keys kbd {
+    min-height: 44px;
+  }
+  .desktop-playground .gesture-keys small {
+    font-size: 11px;
+  }
   .desktop-playground .gesture-help {
     max-width: none;
     font-size: 11px;
   }
   .desktop-playground .selected-action p {
     font-size: 12px;
-  }
-  .desktop-output {
-    font-size: 8px;
-    min-height: 36px;
-  }
-  .desktop-playground .gesture-keys kbd {
-    min-height: 35px;
   }
   .drag-file-ghost {
     display: none;
@@ -647,82 +810,3 @@
     transition: none!important;
   }
 }
-.desktop-playground .wheel-tabs {
-  position: absolute;
-  top: 24px;
-  margin: 0;
-}
-.desktop-playground .wheel-current {
-  position: absolute;
-  top: 92px;
-  margin: 0;
-  left: 15px;
-  right: 15px;
-}
-.desktop-playground .wheel-caption {
-  position: absolute;
-  bottom: 25px;
-  left: 12px;
-  right: 12px;
-  text-align: center;
-}
-.desktop-playground .no-actions {
-  position: absolute;
-  bottom: 65px;
-  left: 15px;
-  right: 15px;
-  margin: 0 auto!important;
-}
-.desktop-playground .wheel-panel {
-  min-height: 610px;
-}
-@media(max-width:760px) {
-  .desktop-playground .wheel-panel {
-    min-height: 495px;
-  }
-  .desktop-playground .wheel-caption {
-    font-size: 8px;
-  }
-  .desktop-playground .wheel-current {
-    top: 92px;
-  }
-  .desktop-playground .wheel-tabs {
-    top: 24px;
-  }
-  .desktop-playground .no-actions {
-    bottom: 45px;
-    font-size: 11px;
-  }
-  .desktop-playground .no-actions button {
-    margin-top: 6px;
-    padding: 6px 12px;
-    min-height: 34px;
-  }
-}
-.hero-description kbd {
-  display: inline-block;
-  padding: 0 4px;
-  margin: 0 1px;
-  border: 1px solid #40664c55;
-  border-radius: 2px;
-  background: #fff6e833;
-  font: 11px/1.7 monospace;
-}
-.hero-footnote a { display:inline-flex;align-items:center;gap:7px;min-height:36px;text-underline-offset:3px; }.hero-footnote a:hover { text-decoration:underline; }
-.back-to-wheel,.mobile-files-link { display:none; }
-@media(max-width:760px){.desktop-playground .wheel-panel{order:0;border-bottom:1px solid #d9deca;scroll-margin-top:90px}.desktop-playground .files-panel{order:1;border-top:0}.desktop-playground .action-panel{order:2}.desktop-playground .workspace-status{order:3}.mobile-files-link{display:block;font-size:11px;letter-spacing:0;margin-top:8px;text-decoration:underline;min-height:28px}.back-to-wheel{display:inline-flex;align-items:center;font-size:11px;min-height:38px;text-decoration:underline;text-underline-offset:3px}#desktop-files{scroll-margin-top:95px}.desktop-playground .desktop-bottom{gap:12px}}
-.file-workspace { scroll-margin-top:5px; }
-@media(max-width:760px){.desktop-playground .wheel-anchor{top:14px}}
-/* Result panels may grow; the wheel's anchor must not move with their height.
-   This makes entering and leaving normal layout the same reversible threshold. */
-.desktop-playground .wheel-panel { justify-content:flex-start; }
-.desktop-playground .wheel-tabs { position:static;margin:0 0 18px;flex:none; }
-.desktop-playground .wheel-current { position:static;margin:0 0 22px;flex:none; }
-.desktop-playground .wheel-caption { position:static;margin-top:20px!important;flex:none; }
-.desktop-playground .no-actions { position:static;margin:16px auto 0!important;flex:none; }
-.continuous-fruit[data-interactive=false] .wheel-segment>path { transition:none; }
-.wheel-pagination{display:flex;align-items:center;justify-content:center;gap:14px;font-size:10px;margin-top:15px;flex:none}.wheel-pagination button{height:44px;width:44px;border:1px solid #b7c5a7;background:#fff9ec;border-radius:3px;font-size:15px}.wheel-pagination button:disabled{opacity:.35}
-/* Scrubbed geometry and docking own the cinematic state. A wall-clock fill
-   transition must not lag behind a reverse scroll at the same progress. */
-.continuous-fruit .wheel-segment>path { transition:none; }
-.desktop-playground .wheel-current { min-height:32px;align-content:center; }

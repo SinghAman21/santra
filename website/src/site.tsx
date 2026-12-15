@@ -44,16 +44,16 @@ function Header({ route }: { route: Route }) {
   const starLabel = stars === null ? '—' : new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(stars);
   const links: Array<[BaseRoute, string]> = [['tools', 'Tools'], ['usecase', 'Use cases'], ['guides', 'Guides'], ['pricing', 'Pricing']];
   return <header className={`${route === 'home' ? 'citrus-site-header ' : ''}site-header sticky top-0 z-[var(--z-dropdown)] border-b border-line/80 bg-paper/90 backdrop-blur-xl`}>
-    <div className="mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 py-3.5 sm:px-8 lg:px-12">
-      <Link to="home" aria-label="Santra home" className="group inline-flex min-h-11 items-center gap-2.5"><Mark/><span className="font-display text-[24px] tracking-[-.055em] text-ink">santra<span className="text-orange">.</span></span></Link>
-      <nav aria-label="Main navigation" className={`${menu ? 'flex' : 'hidden'} order-3 w-full flex-wrap items-center gap-1 border-t border-line pt-2 md:order-none md:flex md:w-auto md:border-0 md:pt-0`}>
+    <div className="site-header-bar mx-auto flex w-full max-w-[1280px] flex-wrap items-center justify-between gap-x-2 gap-y-2 px-4 py-2.5 sm:gap-x-3 sm:px-8 sm:py-3.5 lg:px-12">
+      <Link to="home" aria-label="Santra home" className="group inline-flex min-h-11 shrink-0 items-center gap-2 sm:gap-2.5"><Mark/><span className="font-display text-[20px] tracking-[-.055em] text-ink sm:text-[24px]">santra<span className="text-orange">.</span></span></Link>
+      <nav aria-label="Main navigation" className={`${menu ? 'flex' : 'hidden'} order-3 w-full flex-wrap items-center gap-1 border-t border-line pt-2 lg:order-none lg:flex lg:w-auto lg:border-0 lg:pt-0`}>
         {links.map(([id, label]) => <Link key={id} to={id} aria-current={route === id ? 'page' : undefined} className={`min-h-11 rounded-full px-4 py-3 text-sm transition hover:bg-surface-soft hover:text-action focus-visible:outline-2 focus-visible:outline-action ${route === id ? 'font-semibold text-action' : 'text-muted'}`}>{label}</Link>)}
       </nav>
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="site-header-actions flex min-w-0 flex-nowrap items-center gap-1.5 sm:gap-2">
         <a href="https://github.com/SinghAman21/santra" target="_blank" rel="noopener noreferrer" aria-label={`Santra has ${starLabel} GitHub stars`} className="github-star-card focus-visible:outline-2 focus-visible:outline-action"><Github aria-hidden="true"/><span>{starLabel}</span><Star aria-hidden="true"/></a>
         <Button variant="ghost" size="icon" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setDark(!dark)}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</Button>
-        <Link to="install" anchor="#download-panel" className="site-cta inline-flex min-h-11 items-center gap-2 rounded-full bg-action px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action">Get Santra <ArrowDown size={15}/></Link>
-        <Button variant="outline" size="icon" className="md:hidden" aria-label={menu ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={18}/> : <Menu size={18}/>}</Button>
+        <Link to="install" anchor="#download-panel" className="site-cta inline-flex min-h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-action px-3 text-[13px] font-semibold text-white shadow-sm transition hover:bg-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action sm:gap-2 sm:px-4 sm:text-sm">Get Santra <ArrowDown size={15}/></Link>
+        <Button variant="outline" size="icon" className="site-header-menu lg:hidden" aria-label={menu ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={18}/> : <Menu size={18}/>}</Button>
       </div>
     </div>
   </header>;
@@ -112,7 +112,7 @@ function InstallPage() {
         <div className="grid grid-cols-2 border-b border-line bg-surface-soft" role="group" aria-label="Choose an operating system">
           {([['linux', 'Linux', 'DEB · APPIMAGE'], ['windows', 'Windows', 'EXE · X64']] as const).map(([id, label, note]) =>
             <button key={id} aria-pressed={platform === id} onClick={() => setPlatform(id)} className={`flex min-h-[68px] flex-wrap items-center justify-center gap-2 border-b-2 px-3 py-3 text-sm transition focus-visible:outline-2 focus-visible:outline-action ${platform === id ? 'border-orange bg-surface font-semibold text-ink' : 'border-transparent text-muted hover:bg-paper'}`}>
-              <span>{label}</span><small className="text-[9px] font-bold tracking-wide text-muted">{note}</small>
+              <span>{label}</span><small className="text-[10px] font-bold tracking-wide text-muted">{note}</small>
             </button>
           )}
         </div>

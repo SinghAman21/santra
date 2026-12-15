@@ -632,6 +632,25 @@
 .citrus-site-header .text-orange {
   color: #e8862b;
 }
+/* Shared details that are not breakpoint specific. */
+.output-preview {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  background: repeating-conic-gradient(#e5e9dc 0% 25%,#f7f8f1 0% 50%) 0 0 / 12px 12px;
+  border-radius: 2px;
+}
+.wheel-segment svg.wheel-selected-check {
+  width: 12px;
+  height: 12px;
+}
+/* Pointer targets stay comfortable at every width. */
+.wheel-tabs button,.reset-files,.output-card>a,.selected-action .citrus-button {
+  min-height: 44px;
+}
+.file-row button:last-child {
+  min-width: 40px;
+}
 @media(min-width:1600px) {
   .orchard-copy {
     top: 28%;
@@ -697,24 +716,28 @@
     margin: 20px 0;
   }
   .citrus-eyebrow {
-    font-size: 9px;
+    font-size: 10px;
   }
   .hero-description {
-    font-size: 12px;
+    font-size: 13px;
   }
   .hero-buttons {
     margin-top: 23px;
     gap: 18px;
   }
   .hero-buttons>a {
+    min-height: 44px;
     font-size: 12px;
   }
   .hero-footnote {
-    font-size: 9px;
+    font-size: 10px;
     margin-top: 25px;
   }
+  .hero-footnote a {
+    min-height: 44px;
+  }
   .hero-bottom {
-    font-size: 8px;
+    font-size: 10px;
     bottom: 20px;
     left: 7%;
     right: 7%;
@@ -735,7 +758,7 @@
     padding: 55px 6%;
   }
   .chapter-line {
-    font-size: 9px;
+    font-size: 10px;
   }
   .chapter-line>span:last-child {
     display: none;
@@ -761,6 +784,9 @@
     border-right: 0;
     border-bottom: 1px solid #e6e5d9;
   }
+  .panel-title {
+    font-size: 10px;
+  }
   .file-drop {
     margin-top: 18px;
     min-height: 145px;
@@ -774,6 +800,12 @@
   .local-note {
     padding-top: 10px;
   }
+  .file-row small {
+    font-size: 10px;
+  }
+  .file-row button:last-child {
+    min-width: 44px;
+  }
   .wheel-panel {
     border: 0;
     padding: 24px 20px;
@@ -786,6 +818,7 @@
     padding: 8px 14px;
   }
   .wheel-caption {
+    font-size: 10px;
     margin-top: 17px!important;
   }
   .action-panel {
@@ -813,14 +846,17 @@
   .selected-action {
     margin-top: 17px;
   }
+  .selected-action>small {
+    font-size: 10px;
+  }
   .selected-action p {
     font-size: 12px;
   }
-  .selected-action .citrus-button {
-    height: 44px;
-  }
   .workspace-status {
     padding: 14px 20px;
+  }
+  .output-card>span,.output-card>small {
+    font-size: 11px;
   }
   .browser-boundary {
     font-size: 11px;
@@ -870,31 +906,9 @@
   .gesture-keys {
     gap: 10px;
   }
-}
-@media(prefers-reduced-motion:reduce) {
-  .citrus-landing * {
-    scroll-behavior: auto!important;
-    transition: none!important;
+  .citrus-site-header .font-display {
+    font-size: 20px;
   }
-}
-@media(max-width:760px) {
-  .hero-description {
-    font-size: 13px;
-  }
-  .hero-buttons>a {
-    font-size: 11px;
-  }
-  .orchard-copy .citrus-eyebrow {
-    font-size: 8px;
-    letter-spacing: .13em;
-  }
-}
-.output-preview {
-  width: 100%;
-  height: 100px;
-  object-fit: contain;
-  background: repeating-conic-gradient(#e5e9dc 0% 25%,#f7f8f1 0% 50%) 0 0 / 12px 12px;
-  border-radius: 2px;
 }
 @media(max-height:600px) {
   .orchard-copy {
@@ -906,7 +920,7 @@
     margin: 12px 0;
   }
   .orchard-copy .citrus-eyebrow {
-    font-size: 7px;
+    font-size: 9px;
   }
   .hero-description {
     font-size: 10px;
@@ -916,37 +930,20 @@
     margin-top: 12px;
   }
   .citrus-landing .hero-buttons .citrus-button {
-    min-height: 37px;
+    min-height: 40px;
     font-size: 10px;
   }
   .hero-buttons>a {
+    min-height: 40px;
     font-size: 10px;
   }
   .hero-footnote,.hero-bottom {
     display: none;
   }
 }
-.wheel-tabs button {
-  min-height: 44px;
-}
-.reset-files {
-  min-height: 44px;
-}
-.file-row button:last-child {
-  min-width: 40px;
-}
-.output-card>a {
-  min-height: 44px;
-}
-.selected-action .citrus-button {
-  min-height: 44px;
-}
-@media(max-width:760px) {
-  .file-row button:last-child {
-    min-width: 44px;
+@media(prefers-reduced-motion:reduce) {
+  .citrus-landing * {
+    scroll-behavior: auto!important;
+    transition: none!important;
   }
-}
-.wheel-segment svg.wheel-selected-check {
-  width: 12px;
-  height: 12px;
 }

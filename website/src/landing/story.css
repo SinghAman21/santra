@@ -78,6 +78,9 @@
 .citrus-site-header,.dark .citrus-site-header { background: #fff6e8 !important; }
 .citrus-site-header nav a { color: #3d5b43 !important; }
 .citrus-site-header button[aria-label*="navigation"] { color: #233d2f; background: #fff6e8; }
+.orchard-stage[data-copy-hidden=true] .orchard-copy { pointer-events: none; }
+.transformation-caption>a { pointer-events: none; }
+.orchard-stage[data-wheel-ready=true] .transformation-caption>a { pointer-events: auto; }
 @media (min-width:1600px) { .orchard-copy { top: 31%; } }
 @media (min-width:761px) and (max-height:850px) {
   .orchard-copy { top: 27%; }
@@ -91,24 +94,26 @@
   .orchard-stage { min-height: 760px; }
   .orchard-copy { left: 7%; top: 41%; width: 89%; }
   .orchard-copy h1 { font-size: clamp(51px,10vw,75px); margin: 18px 0; }
-  .orchard-copy .citrus-eyebrow { font-size: 8px; letter-spacing: .12em; }
+  .orchard-copy .citrus-eyebrow { font-size: 10px; letter-spacing: .12em; }
   .hero-description { font-size: 12px; }
   .hero-buttons { gap: 18px; margin-top: 21px; }
-  .hero-buttons>a { font-size: 11px; }
-  .hero-footnote { font-size: 8px; margin-top: 23px; }
+  .hero-buttons>a { min-height: 44px; font-size: 11px; }
+  .hero-footnote { font-size: 10px; margin-top: 23px; }
   .hero-bottom { display: none; }
   .cut-caption { top: auto; bottom: 21%; left: 7%; right: 7%; text-align: center; }
   .cut-caption p { font-size: 35px; margin-top: 13px; }
-  .cut-caption>span,.transformation-caption>span { font-size: 8px; }
+  .cut-caption>span,.transformation-caption>span { font-size: 10px; }
   .transformation-caption { bottom: 10%; }
   .transformation-caption h2 { font-size: 33px; }
+  .transformation-caption>a { min-height: 44px; }
 }
+@media (min-width:761px) and (max-width:1000px) { .orchard-copy { width: 80%; } }
 @media (max-width:370px) { .orchard-copy h1 { font-size: 48px; } .hero-buttons { gap: 12px; } }
 @media (max-height:600px) {
   .orchard-stage { min-height: 0; height: 100svh; }
   .orchard-copy { top: 23%; width: 62%; }
   .orchard-copy h1 { font-size: clamp(34px,4.8vw,54px); margin: 10px 0; }
-  .orchard-copy .citrus-eyebrow { font-size: 7px; }
+  .orchard-copy .citrus-eyebrow { font-size: 9px; }
   .hero-description { font-size: 10px; line-height: 1.6; }
   .hero-buttons { margin-top: 10px; }
   .hero-footnote,.hero-bottom { display: none; }
@@ -116,7 +121,7 @@
   .cut-caption p { font-size: 28px; }
   .transformation-caption { bottom: 3%; }
   .transformation-caption h2 { font-size: 25px; margin: 6px 0; }
-  .transformation-caption>span { font-size: 7px; }
+  .transformation-caption>span { font-size: 9px; }
 }
 @media (prefers-reduced-motion:reduce) {
   .orchard-story { height: auto; }
@@ -124,9 +129,3 @@
   .story-arrow,.citrus-impact,.citrus-droplets,.cut-caption,.transformation-caption { display: none; }
   .citrus-landing * { scroll-behavior: auto !important; }
 }
-
-@media (min-width:761px) and (max-width:1000px) { .orchard-copy { width: 80%; } }
-
-.orchard-stage[data-copy-hidden=true] .orchard-copy { pointer-events: none; }
-.transformation-caption>a { pointer-events: none; }
-.orchard-stage[data-wheel-ready=true] .transformation-caption>a { pointer-events: auto; }

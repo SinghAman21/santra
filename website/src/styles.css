@@ -347,3 +347,27 @@ body, body * {
 .citrus-site-header .github-star-card span,
 .citrus-site-header .github-star-card svg { color: #3d5b43 !important; opacity: 1 !important; }
 .citrus-site-header .github-star-card svg { stroke: #3d5b43 !important; }
+
+/* The header keeps one row on phones: secondary controls drop out before the
+   wordmark, the install call to action, or the menu toggle have to wrap. */
+@media (max-width: 479px) {
+  .site-header-bar { padding-inline: 12px; }
+  .site-header-bar .site-mark { width: 28px; height: 28px; border-radius: 8px; }
+  .site-header-actions { gap: 4px; }
+  .site-header-actions > button { width: 40px; height: 40px; min-height: 40px; }
+  .site-header-actions > button:not(.site-header-menu) { display: none; }
+  .site-header-actions .github-star-card { gap: 2px; padding: 0 3px; }
+  .site-header-actions .github-star-card svg:first-child,
+  .site-header-actions .github-star-card svg:last-child { width: 18px; height: 18px; }
+  .site-header-actions .github-star-card span { min-width: 24px; font-size: 14px; }
+}
+@media (max-width: 359px) {
+  .site-header-actions .github-star-card { display: none; }
+}
+
+/* Readable floors and comfortable targets for the shared page furniture. */
+@media (max-width: 760px) {
+  .desk-canvas-header, .desk-tour-line, .sheet-caption, .usecase-number,
+  .pricing-features > div > span, .tools-aside-number { font-size: 10px; }
+  .install-steps small, .install-step small { font-size: 10px; }
+}
